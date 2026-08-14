@@ -1,0 +1,168 @@
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  transition: all 0.35s ease;
+  padding: 1.5rem 0;
+  background-color: transparent;
+}
+
+.header.scrolled {
+  background-color: rgba(9, 9, 24, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  padding: 1rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.headerContainer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logoLink {
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.logoLink:hover {
+  opacity: 0.9;
+  transform: scale(1.02);
+}
+
+/* Desktop Navigation */
+.desktopNav {
+  display: none;
+  align-items: center;
+}
+
+@media (min-width: 860px) {
+  .desktopNav {
+    display: flex;
+  }
+}
+
+.navList {
+  display: flex;
+  list-style: none;
+  gap: 2.2rem;
+  margin: 0;
+  padding: 0;
+}
+
+.navLink {
+  color: #E2E8F0;
+  font-size: 0.94rem;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  position: relative;
+  letter-spacing: -0.01em;
+}
+
+.navLink:hover {
+  color: #FFFFFF;
+  text-shadow: 0 0 12px rgba(167, 139, 250, 0.6);
+}
+
+.activeLink {
+  color: #C4B5FD;
+  font-weight: 600;
+}
+
+/* Right Actions */
+.rightActions {
+  display: none;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+@media (min-width: 860px) {
+  .rightActions {
+    display: flex;
+  }
+}
+
+.loginLink {
+  color: #E2E8F0;
+  font-size: 0.94rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.loginLink:hover {
+  color: #FFFFFF;
+}
+
+/* Mobile Menu Button */
+.mobileMenuButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 0.5rem;
+  border-radius: 8px;
+  color: #FFFFFF;
+}
+
+@media (min-width: 860px) {
+  .mobileMenuButton {
+    display: none;
+  }
+}
+
+/* Mobile Navigation Dropdown */
+.mobileNav {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #0b0b1c;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 1.5rem;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+  animation: slideDown 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobileNavList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.mobileNavLink {
+  display: block;
+  font-size: 1.05rem;
+  color: #E2E8F0;
+  font-weight: 500;
+  padding: 0.5rem 0;
+}
+
+.mobileNavLink:hover {
+  color: #C4B5FD;
+}
+
+.mobileActionGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.mobileLoginLink {
+  text-align: center;
+  color: #CBD5E1;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
